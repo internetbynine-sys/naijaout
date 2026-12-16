@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10110f"><meta name="description" content="Discover events, parties, concerts, culture and experiences in Lagos and Abuja with Naija Out.">
+<title>Naija Out — Find your plans</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js" defer></script></head>
+<body>
+<div class="ticker">
+  <div class="ticker-track">
+    <span><i></i> YOUR CITY IS ALIVE. FIND OUT WHAT'S HAPPENING. <b>✳</b> FIND YOUR PEOPLE. FIND YOUR PLANS. GO OUT.</span>
+    <span aria-hidden="true"><i></i> YOUR CITY IS ALIVE. FIND OUT WHAT'S HAPPENING. <b>✳</b> FIND YOUR PEOPLE. FIND YOUR PLANS. GO OUT.</span>
+  </div>
+</div>
+<header><a class="brand" href="#"><b>NO</b> NAIJA<span>OUT.</span></a><nav><a href="#discover">Discover</a><a href="#categories">Categories</a><a href="#about">About</a></nav><a class="submit" href="#submit">Submit an event ↗</a></header>
+<main>
+<section class="hero"><div><small class="eyebrow">THE CITY IS CALLING</small><h1>DON'T JUST<br>STAY IN<span>.</span><br><em>GO OUT.</em></h1><p>From the loudest nights to the little things worth leaving home for. Find what's happening around you.</p><a class="cta" href="#discover">Explore events <b>↘</b></a></div><div class="art"><div class="ring r1"></div><div class="ring r2"></div><div class="stamp"><small>YOUR CITY</small><strong>YOUR<br>SCENE<span>.</span></strong><small>EST. 2026 · NIGERIA</small></div><label>LAGOS / ABUJA</label></div></section>
+<section class="section" id="discover"><small class="eyebrow">01 / FIND YOUR NEXT EXPERIENCE</small><div class="section-head"><div><h2>What's the plan<span>?</span></h2><p>Good things are happening. Let's find yours.</p></div><small class="live">● DISCOVER SOMETHING NEW</small></div>
+<div class="filters"><label class="search">⌕ <input id="q" placeholder="Search events, venues, experiences..." aria-label="Search events"></label>
+<label><small>CITY</small><select id="city"><option value="all">All cities</option><option>Lagos</option><option>Abuja</option></select></label>
+<label><small>CATEGORY</small><select id="category"><option value="all">All categories</option><option>Nightlife</option><option>Music</option><option>Food & Lifestyle</option><option>Art & Culture</option><option>Family</option><option>Business</option><option>Sports</option></select></label>
+<label><small>BUDGET</small><select id="budget"><option value="all">Any budget</option><option value="free">Free</option><option value="under10">Under ₦10k</option><option value="10to30">₦10k–₦30k</option><option value="over30">₦30k+</option></select></label></div>
+<div class="results"><span id="count">Loading verified events…</span><button id="clear">Clear filters ↗</button></div>
+<div class="notice"><b>i</b><span><strong>Verified listings:</strong> Events shown here are published only after our team has checked their details and official source.</span></div>
+<div class="grid" id="events" aria-live="polite"></div><div class="empty" id="empty" hidden><h3>No plans found.</h3><p>Try changing your search or filters.</p></div></section>
+<section class="section categories" id="categories"><small class="eyebrow">02 / PICK YOUR VIBE</small><div class="section-head"><div><h2>There's a scene for <span>everyone.</span></h2><p>Whatever your kind of outside looks like.</p></div></div><div class="cats">
+<button data-cat="Nightlife"><i>✳</i><b>Nightlife</b><small>PARTIES · CLUBS · ROOFTOPS</small></button><button data-cat="Music"><i>♫</i><b>Music</b><small>LIVE SHOWS · FESTIVALS</small></button><button data-cat="Food & Lifestyle"><i>✺</i><b>Food & lifestyle</b><small>MARKETS · TASTINGS · POP-UPS</small></button><button data-cat="Art & Culture"><i>▧</i><b>Art & culture</b><small>GALLERIES · THEATRE · DESIGN</small></button><button data-cat="Family"><i>⌂</i><b>Family</b><small>COMMUNITY · KIDS · OUTDOORS</small></button><button data-cat="Business"><i>↗</i><b>Business</b><small>NETWORKING · CONFERENCES</small></button></div></section>
+<section class="organiser" id="submit"><div><small class="eyebrow">03 / FOR THE PEOPLE MAKING IT HAPPEN</small><h2>Got an event?<br><span>Put it outside.</span></h2><p>We're building a better way for people to discover what's happening in their city. Organisers will be able to submit events for review and publication.</p></div><a class="outline-btn" href="mailto:hello@naijaout.example?subject=Naija%20Out%20event%20submission">Register your interest ↗</a></section>
+<section class="section" id="about"><small class="eyebrow">04 / SIMPLE AS THAT</small><h2>Find it. Feel it. <span>Go.</span></h2><div class="steps"><div><b>01</b><h3>Discover</h3><p>Explore experiences in Lagos and Abuja.</p></div><div><b>02</b><h3>Make a plan</h3><p>Check details, location and ticket information.</p></div><div><b>03</b><h3>Show up</h3><p>Follow the official event link and enjoy your day or night.</p></div></div></section>
+</main><footer><a class="brand" href="#"><b>NO</b> NAIJA<span>OUT.</span></a><small>FIND YOUR PEOPLE. FIND YOUR PLANS. GO OUT.</small><small>© 2026 NAIJA OUT.</small></footer>
+<dialog id="detail"><button id="close" aria-label="Close">×</button><div id="detailBody"></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js" defer></script>
+
+</body>
+</html> id="detailBody"></div></dialog></body></html>

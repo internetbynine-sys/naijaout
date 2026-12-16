@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Team access — Naija Out</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="topline"><span></span> NAIJA OUT / PRIVATE ADMINISTRATION</div>
+
+  <main class="auth-shell" id="loginView">
+    <a class="brand" href="/"><b>NO</b> NAIJA<span>OUT.</span></a>
+    <div class="auth-card">
+      <small class="eyebrow">TEAM ACCESS / 01</small>
+      <h1>Welcome<br><em>back.</em></h1>
+      <p class="intro">Sign in with your authorised Naija Out administrator account.</p>
+      <form id="loginForm">
+        <label>Email address<input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+        <button class="primary-btn" id="loginButton" type="submit">Sign in <span>↗</span></button>
+      </form>
+      <p class="form-message" id="loginMessage" role="status"></p>
+      <a class="back-link" href="/">← Back to the public website</a>
+    </div>
+    <p class="security-note">PRIVATE AREA · ACCESS IS CONTROLLED BY SUPABASE AUTHENTICATION AND DATABASE POLICIES.</p>
+  </main>
+
+  <main class="dashboard" id="dashboardView" hidden>
+    <header class="dash-header">
+      <a class="brand" href="/"><b>NO</b> NAIJA<span>OUT.</span></a>
+      <div class="header-right"><span class="admin-indicator"><i></i> ADMIN SESSION</span><span class="user-email" id="userEmail"></span><button class="quiet-btn" id="logoutButton">Sign out ↗</button></div>
+    </header>
+
+    <div class="dash-layout">
+      <aside class="sidebar">
+        <small class="side-label">WORKSPACE</small>
+        <button class="side-link active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="side-link" data-view="events"><span>▤</span> Manage events</button>
+        <button class="side-link" data-view="new"><span>＋</span> Add an event</button>
+        <div class="sidebar-bottom"><small>NAIJA OUT</small><span>FIND YOUR PEOPLE.<br>FIND YOUR PLANS.</span><a href="/">View public website ↗</a></div>
+      </aside>
+
+      <section class="workspace">
+        <section class="panel-view" id="overviewPanel">
+          <div class="page-heading"><div><small class="eyebrow">CONTROL ROOM / 01</small><h1>Good to see you<span>.</span></h1><p>Here's what's happening across Naija Out.</p></div><button class="primary-btn compact" data-go="new">＋ Add event</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><small>TOTAL EVENTS</small><strong id="statTotal">—</strong><span>All records in your database</span></article>
+            <article class="stat-card"><small>PUBLISHED</small><strong id="statPublished">—</strong><span>Live on the public website</span></article>
+            <article class="stat-card"><small>AWAITING REVIEW</small><strong id="statPending">—</strong><span>Pending verification</span></article>
+            <article class="stat-card"><small>DRAFTS</small><strong id="statDraft">—</strong><span>Not yet published</span></article>
+          </div>
+          <div class="section-title"><div><small class="eyebrow">RECENT ACTIVITY</small><h2>Recently added</h2></div><button class="text-btn" data-go="events">View all events ↗</button></div>
+          <div class="table-wrap"><table><thead><tr><th>EVENT</th><th>CITY</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty-cell">Loading events…</td></tr></tbody></table></div>
+        </section>
+
+        <section class="panel-view" id="eventsPanel" hidden>
+          <div class="page-heading"><div><small class="eyebrow">CONTENT / 02</small><h1>Manage events<span>.</span></h1><p>Review, update and control what appears on the public website.</p></div><button class="primary-btn compact" data-go="new">＋ Add event</button></div>
+          <div class="toolbar"><input id="eventSearch" type="search" placeholder="Search title, city or category…"><select id="statusFilter"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="cancelled">Cancelled</option><option value="archived">Archived</option></select><select id="verificationFilter"><option value="all">All verification</option><option value="pending">Pending</option><option value="verified">Verified</option><option value="rejected">Rejected</option><option value="needs_update">Needs update</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>EVENT</th><th>CITY</th><th>DATE</th><th>VERIFICATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="eventRows"><tr><td colspan="6" class="empty-cell">Loading events…</td></tr></tbody></table></div>
+          <p class="table-footnote">Only verified and published events are visible to the public. Editing a published event sends it back to draft for another review.</p>
+
+<div class="review-history-panel" id="reviewHistoryPanel" hidden>
+  <div class="section-title">
+    <div>
+      <small class="eyebrow">MODERATION / AUDIT TRAIL</small>
+      <h2>Review history<span>.</span></h2>
+      <p id="reviewHistoryEventTitle">Event decisions and review records.</p>
+    </div>
+    <button type="button" class="quiet-btn" id="closeReviewHistory">
+      Close ×
+    </button>
+  </div>
+
+  <div id="reviewHistoryContent">
+    <p class="empty-cell">Select an event to view its review history.</p>
+  </div>
+</div>
+
+        </section>
+
+        <section class="panel-view" id="newPanel" hidden>
+          <div class="page-heading"><div><small class="eyebrow">CONTENT / 03</small><h1 id="formHeading">Add an event<span>.</span></h1><p>Start with the details. New events are saved as drafts until you verify them.</p></div><button class="quiet-btn" id="cancelForm">← Back to events</button></div>
+          <form class="event-form" id="eventForm">
+            <input type="hidden" id="editingId">
+            <div class="form-section"><div class="form-section-head"><b>01 / THE EVENT</b><span>Required details are marked *</span></div>
+              <div class="form-grid">
+                <label class="span-2">Event title *<input id="eventTitle" required maxlength="160" placeholder="e.g. Lagos Jazz Weekend"></label>
+                <label>Category *<select id="eventCategory" required><option value="">Choose a category</option><option>Nightlife</option><option>Music</option><option>Food & Lifestyle</option><option>Art & Culture</option><option>Family</option><option>Business</option><option>Sports</option></select></label>
+                <label>City *<select id="eventCity" required><option value="">Choose a city</option><option>Lagos</option><option>Abuja</option></select></label>
+                <label>Start date & time (Nigeria / WAT) *<input id="eventStarts" type="datetime-local" required></label>
+                <label>End date & time (Nigeria / WAT)<input id="eventEnds" type="datetime-local"></label>
+                <label class="span-2">Description<textarea id="eventDescription" rows="4" placeholder="What should people know about this event?"></textarea></label>
+              </div>
+                        </div>
+
+            <div class="form-section">
+              <div class="form-section-head">
+                <input type="hidden" id="eventImage">
+                <b>02 / EVENT COVER</b>
+                <span>Upload the official event flyer or cover image</span>
+              </div>
+
+              <div class="form-grid">
+                <label class="span-2">
+                  Choose event cover
+                  <input
+                    id="eventCoverFile"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                  >
+                </label>
+
+                <div class="span-2" id="eventCoverPreviewWrap" hidden>
+                  <p>Image preview</p>
+                  <img
+                    id="eventCoverPreview"
+                    alt="Event cover preview"
+                    style="display:block;max-width:100%;max-height:280px;object-fit:contain;border-radius:12px;"
+                  >
+                  <button type="button" class="quiet-btn" id="removeEventCover">
+                    Remove selected image
+                  </button>
+                </div>
+
+                <p class="span-2" id="eventCoverMessage" role="status">
+                  JPG, PNG or WebP. Maximum file size: 5 MB.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-head">
+                <b>03 / LOCATION</b>
+                <span>Help people find the venue</span>
+              </div>
+              <div class="form-grid">
+                <label>Area / neighbourhood<input id="eventArea" placeholder="e.g. Victoria Island"></label>
+                <label>Venue name<input id="eventVenue" placeholder="e.g. Muri Okunola Park"></label>
+                <label class="span-2">Full address<input id="eventAddress" placeholder="Street address, area, city"></label>
+              </div>
+            </div>
+            <div class="form-section"><div class="form-section-head"><b>03 / TICKETS & ORGANISER</b><span>Use official information where possible</span></div>
+              <div class="form-grid">
+                <label>Minimum price (₦)<input id="eventPriceMin" type="number" min="0" step="1" placeholder="0"></label>
+                <label>Maximum price (₦)<input id="eventPriceMax" type="number" min="0" step="1" placeholder="Optional"></label>
+                <label>Ticket / booking URL<input id="eventTicket" type="url" placeholder="https://…"></label>
+                <label>Organiser name<input id="eventOrganiser" placeholder="Event organiser"></label>
+                <label class="span-2">Official event source URL<input id="eventSource" type="url" placeholder="https://official-event-page…"><small class="field-hint">Optional when saving a draft. Required before verification and publication.</small></label>
+              
+              </div>
+            
+<div class="form-actions">
+  <p id="formMessage" class="form-message" role="status"></p>
+
+  <button type="button" class="quiet-btn" id="resetForm">
+    Clear form
+  </button>
+
+  <button type="submit" class="primary-btn" id="saveEventButton">
+    Save as draft <span>↗</span>
+  </button>
+
+  <button type="button" class="secondary-btn" id="verifyPublishButton" hidden>
+    Verify & publish <span>↗</span>
+  </button>
+</div>
+
+  </main>
+</body>
+</html>
